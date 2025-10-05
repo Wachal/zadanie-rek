@@ -1,0 +1,244 @@
+
+.boxes-holder {
+  padding: $spacer * 2 0;
+  display: grid;
+  gap: $spacer * 2;
+}
+
+.shadow-box {
+  border-radius: $border-radius-lg;
+  background: $white;
+  box-shadow: 0px $spacer $spacer * 3 rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  @include modifier('error') {
+    text-align: center;
+    padding: $spacer * 5 $spacer * 3;
+  }
+
+  @include modifier('empty') {
+    text-align: center;
+    padding: $spacer * 5 $spacer * 3;
+  }
+
+  @include element('element') {
+    @include modifier('second') {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer * 2;
+      padding: $spacer * 2;
+      width: 100%;
+
+      @include media-breakpoint-up(md) {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  }
+
+  @include element('container') {
+    display: grid;
+    grid-template-columns: 36px 8fr;
+
+    @include modifier('bottom') {
+      padding: $spacer $spacer * 2;
+      display: grid;
+      gap: $spacer;
+      border-top: $border-width solid $gray-300;
+      grid-template-columns: minmax(220px, 4fr) repeat(3, minmax(140px, 3fr));
+      overflow-x: scroll;
+
+      @include media-breakpoint-up(md) {
+        grid-template-columns: minmax(340px, 4fr) repeat(3, minmax(160px, 3fr));
+      }
+    }
+  }
+
+  @include element('header') {
+    display: flex;
+    align-items: center;
+    gap: $spacer * 2;
+  }
+
+  @include element('content') {
+    display: flex;
+    gap: $spacer * 2;
+    flex-direction: column;
+
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  @include element('body') {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $spacer;
+
+    @include media-breakpoint-up(md) {
+      width: 100%;
+    }
+
+    @include media-breakpoint-up(lg) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: $spacer * 2;
+    }
+  }
+
+  @include element('footer') {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @include element('tag') {
+    margin-top: $spacer * 4;
+    width: $spacer * 4;
+    height: $spacer * 3;
+    border-radius: 0 $spacer * 4 $spacer * 4 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    font-size: $font-size-xs;
+
+    @include modifier('top-three') {
+      background-color: $primary;
+    }
+    @include modifier('other-positions') {
+      background-color: $gray-300;
+      color: $gray-600;
+    }
+  }
+
+  @include element('avatar') {
+    width: $spacer * 6;
+    height: $spacer * 6;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: $gray-50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @include element('logo') {
+    width: $spacer * 6;
+    height: $spacer * 6;
+    object-fit: contain;
+  }
+
+  @include element('title') {
+    flex: 1;
+  }
+
+  @include element('team-name') {
+    font-size: $font-size-base;
+    color: $gray-900;
+    margin: 0;
+  }
+
+  @include element('stats-line') {
+    display: flex;
+    max-width: 280px;
+    width: 100%;
+    height: $spacer * 0.5;
+    border-radius: $border-radius-xs;
+    overflow: hidden;
+    background: $skeleton-bg;
+
+    @include media-breakpoint-up(lg) {
+      max-width: 226px;
+    }
+  }
+
+  @include element('stats-line-segment') {
+    height: 100%;
+    transition: width 0.3s ease-in-out;
+
+    @include modifier('win') { background-color: $stats-win; }
+    @include modifier('draw') { background-color: $stats-draw; }
+    @include modifier('loss') { background-color: $stats-loss; }
+  }
+
+  @include element('stats') {
+    display: flex;
+    gap: $spacer * 2;
+    justify-content: flex-end;
+  }
+
+  @include element('stat') {
+    display: flex;
+    align-items: center;
+    color: $gray-300;
+    gap: $spacer * 0.5;
+  }
+
+  @include element('stat-label') {
+    font-size: $font-size-sm;
+    color: $gray-600;
+  }
+
+  @include element('stat-value') {
+    font-size: $font-size-sm;
+    color: $gray-600;
+  }
+
+  @include element('error-content') {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacer * 2;
+  }
+
+  @include element('empty-content') {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacer * 2;
+  }
+
+  @include element('error-icon') {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    img {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  @include element('empty-icon') {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @include element('error-message') {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin: 0;
+    max-width: 300px;
+  }
+
+  @include element('empty-message') {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin: 0;
+    max-width: 300px;
+  }
+}

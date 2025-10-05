@@ -1,0 +1,74 @@
+$white: #fff;
+
+$blue-100: #ebefff;
+$blue-300: #ced8ff;
+$blue-400: #9aacfb;
+$blue-500: #4a6cf7;
+$blue-600: #2951f7;
+
+$primary: $blue-600;
+
+$gray-50: #f8fafc;
+$gray-150: #f5f7fa;
+$gray-300: #cbd5e1;
+$gray-400: #90a4ae;
+$gray-600: #334155;
+$gray-900: #0f172a;
+
+$red-500: #e57373;
+
+$green-500: #4db6ac;
+
+$skeleton-bg: #eef0f4;
+
+$form-win-letter: #11423C;
+$form-draw-letter: #334155;
+$form-loss-letter: #4E2529;
+
+$stats-win: $green-500;
+$stats-draw: $gray-400;
+$stats-loss: $red-500;
+
+$spacer: 8px;
+
+$border-radius: $spacer * 2;
+$border-radius-xs: $spacer * 0.5;
+$border-radius-sm: $spacer;
+$border-radius-md: $spacer * 1.5;
+$border-radius-lg: $spacer * 2;
+
+$border-width: 1px;
+$border-color: $gray-300;
+
+$icon-size: $spacer * 3;
+$icon-size-lg: $spacer * 6;
+
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-base: 1.5;
+
+$transition-base: 0.2s ease-in-out;
+
+$grid-breakpoints: (
+        xs: 0,
+        md: 799px,
+        lg: 1280px,
+);
+
+
+$container-max-widths: (
+        md: 1140px,
+);
+
+$name:                                                  xs;
+$flexboxgrid-grid-columns:                              12;
+$flexboxgrid-gutter-width:                              8px;
+$flexboxgrid-outer-margin:                              $flexboxgrid-gutter-width * 2 !default;
+$gutter-compensation:                                   $flexboxgrid-outer-margin * .5 * -1 !default;

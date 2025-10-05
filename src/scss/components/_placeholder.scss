@@ -1,0 +1,64 @@
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shadow-box {
+  @include element('placeholder') {
+    background-color: $skeleton-bg;
+    border-radius: $border-radius-sm;
+    background-image: linear-gradient(90deg, $skeleton-bg, $gray-150, $skeleton-bg);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+
+    @include modifier('tag') {
+      font-size: $font-size-xs;
+      margin-top: $spacer * 4;
+      width: $spacer * 4;
+      height: $spacer * 3;
+      border-radius: 0 $spacer * 4 $spacer * 4 0;
+    }
+
+    @include modifier('avatar') {
+      width: $spacer * 6;
+      height: $spacer * 6;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    @include modifier('title') {
+      width: 139px;
+      height: $spacer * 3;
+    }
+
+    @include modifier('line') {
+      width: 100%;
+      max-width: 280px;
+      height: $spacer * 1.5;
+
+      @include media-breakpoint-up(md) {
+        width: 262px;
+      }
+
+      @include media-breakpoint-up(lg) {
+        width: 224px;
+      }
+    }
+
+    @include modifier('line-short') {
+      width: 114px;
+      height: $spacer * 1.5;
+      align-self: flex-end;
+    }
+
+    @include modifier('button') {
+      width: $spacer * 18;
+      height: 45px;
+      border-radius: $border-radius-md;
+    }
+  }
+}

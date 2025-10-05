@@ -1,0 +1,21 @@
+.shadow-box {
+  @include element('button') {
+    padding: $spacer $spacer * 2;
+    width: $spacer * 18;
+    height: $spacer * 5;
+    border: none;
+    border-radius: $border-radius-md;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: $transition-base;
+
+    @include modifier('primary') {
+      background: $primary;
+      color: $white;
+      &:hover,
+      &:active,
+      &:focus { background: $blue-500; }
+    }
+  }
+}

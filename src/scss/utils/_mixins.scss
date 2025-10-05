@@ -1,0 +1,29 @@
+@import 'mixins/bem';
+@import 'mixins/breakpoints';
+@import 'mixins/container';
+
+@mixin circle($size, $border-ratio: 0.23) {
+  height: $size;
+  width: $size;
+  border: ($size * $border-ratio) solid $blue-500; 
+  border-radius: 50%;
+}
+
+@mixin center-position($top: 0, $left: 0, $right: 0, $bottom: 0) {
+  position: absolute;
+  top: $top;
+  left: $left;
+  right: $right;
+  bottom: $bottom;
+  margin: auto;
+}
+
+@mixin decoration-lg($width, $height, $top, $left, $bg-color: $blue-100, $border-color: $blue-500, $border-width: 19px) {
+  width: $width;
+  height: $height;
+  top: $top;
+  left: $left;
+  background-color: $bg-color;
+  border: $border-width solid $border-color;
+}
+

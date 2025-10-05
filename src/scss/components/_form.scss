@@ -1,0 +1,58 @@
+.shadow-box {
+  @include element('form') {
+    background-color: $blue-100;
+    padding: $spacer * 1.5;
+    display: flex;
+    align-items: center;
+    border-radius: $border-radius-sm;
+    justify-content: center;
+
+    @include modifier('metric') {
+      flex-direction: column;
+      padding: $spacer * 0.5 $spacer;
+    }
+  }
+
+  @include element('form-label') {
+    font-size: $font-size-xs;
+    color: $gray-600;
+    margin-right: $spacer;
+  }
+
+  @include element('form-badges') {
+    display: flex;
+    gap: $spacer * 0.5;
+  }
+
+  @include element('form-badge') {
+    width: $spacer * 3;
+    height: $spacer * 3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+
+    @include modifier('win') { 
+      background: $stats-win; 
+      color: $form-win-letter; 
+    }
+
+    @include modifier('draw') { 
+      background: $stats-draw; 
+      color: $form-draw-letter;
+    }
+
+    @include modifier('loss') { 
+      background: $stats-loss; 
+      color: $form-loss-letter; 
+    }
+  }
+
+  @include element('metric-value') {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $primary;
+  }
+}
